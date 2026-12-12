@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #05070d;
+  --color-panel: #0b1020;
+  --color-panel-2: #111a2e;
+  --color-line: #1d2942;
+  --color-gold: #d8b26a;
+  --color-gold-soft: #f1ddb0;
+  --color-muted: #8b97b1;
+  --color-ok: #4ade80;
+  --color-danger: #f87171;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background-color: var(--color-ink);
+  background-image:
+    radial-gradient(900px 500px at 15% -10%, rgba(216, 178, 106, 0.14), transparent 60%),
+    radial-gradient(700px 400px at 100% 0%, rgba(59, 130, 246, 0.12), transparent 55%);
+  background-attachment: fixed;
+  color: #e8edf7;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(216, 178, 106, 0.35);
+}
+
+.safe-bottom {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #f6e7c1, #d8b26a 45%, #a9823c);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.panel {
+  background: linear-gradient(165deg, rgba(18, 26, 46, 0.92), rgba(9, 14, 26, 0.92));
+  border: 1px solid var(--color-line);
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+}
+
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.16) 48%, transparent 60%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+
+.card-shine:hover::after {
+  transform: translateX(120%);
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+/* Rolagem horizontal dos filtros sem barra visível */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
